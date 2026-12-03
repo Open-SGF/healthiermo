@@ -11,7 +11,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Runtime stage
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:25.0.5.1_2-jre
 WORKDIR /app
 
 # Default runtime data root
