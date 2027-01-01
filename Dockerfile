@@ -1,5 +1,5 @@
 # Build stage
-FROM maven:3.10.2-eclipse-temurin-25 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /app
 
 # Copy pom.xml and download dependencies
@@ -11,7 +11,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Runtime stage
-FROM eclipse-temurin:25.0.5.1_2-jre
+FROM eclipse-temurin:27.0.1.1_4-jre
 WORKDIR /app
 
 # Default runtime data root
